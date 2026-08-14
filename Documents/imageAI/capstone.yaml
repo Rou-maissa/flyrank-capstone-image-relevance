@@ -1,0 +1,32 @@
+project:
+  name: "NovaBiomass AI Vision Pipeline"
+  track: "Backend AI Engineering"
+  version: "1.0.0"
+  description: "Automated image ingestion, metadata extraction, mismatch guarding, and API service using the Google GenAI SDK."
+
+models:
+  vision_model: "gemini-2.5-flash"
+  embedding_model: "text-embedding-004"
+
+pipeline_config:
+  confidence_threshold: 0.75
+  supported_mime_types:
+    - "image/jpeg"
+    - "image/png"
+
+api:
+  framework: "FastAPI"
+  host: "127.0.0.1"
+  port: 8000
+  endpoints:
+    - path: "/health"
+      method: "GET"
+      description: "Service health check"
+    - path: "/api/v1/analyze"
+      method: "POST"
+      description: "Processes image path, generates structured metadata, computes embeddings, and evaluates mismatch guard."
+
+metrics:
+  tracking:
+    - "token_usage"
+    - "estimated_cost_usd"
